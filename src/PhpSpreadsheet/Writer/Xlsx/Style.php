@@ -450,8 +450,8 @@ class Style extends WriterPart
         // alignment
         if ($applyAlignment === '1') {
             $objWriter->startElement('alignment');
-            $vertical = Alignment::VERTICAL_ALIGNMENT_FOR_XLSX[$style->getAlignment()->getVertical()] ?? '';
-            $horizontal = Alignment::HORIZONTAL_ALIGNMENT_FOR_XLSX[$style->getAlignment()->getHorizontal()] ?? '';
+            $vertical = Alignment::VERTICAL_ALIGNMENT_FOR_XLSX[$style->getAlignment()->getVertical() ?? ''] ?? '';
+            $horizontal = Alignment::HORIZONTAL_ALIGNMENT_FOR_XLSX[$style->getAlignment()->getHorizontal() ?? ''] ?? '';
             if ($horizontal !== '') {
                 $objWriter->writeAttribute('horizontal', $horizontal);
             }
@@ -511,8 +511,8 @@ class Style extends WriterPart
         $this->writeFill($objWriter, $style->getFill());
 
         // alignment
-        $horizontal = Alignment::HORIZONTAL_ALIGNMENT_FOR_XLSX[$style->getAlignment()->getHorizontal()] ?? '';
-        $vertical = Alignment::VERTICAL_ALIGNMENT_FOR_XLSX[$style->getAlignment()->getVertical()] ?? '';
+        $horizontal = Alignment::HORIZONTAL_ALIGNMENT_FOR_XLSX[$style->getAlignment()->getHorizontal() ?? ''] ?? '';
+        $vertical = Alignment::VERTICAL_ALIGNMENT_FOR_XLSX[$style->getAlignment()->getVertical() ?? ''] ?? '';
         $rotation = $style->getAlignment()->getTextRotation();
         if ($horizontal || $vertical || $rotation !== null) {
             $objWriter->startElement('alignment');
