@@ -75,7 +75,8 @@ class MemoryDrawing extends BaseDrawing
     public function __destruct()
     {
         if ($this->imageResource) {
-            $rslt = @imagedestroy($this->imageResource);
+            // imagedestroy() is a no-op since PHP 8.0 and deprecated in PHP 8.5
+            $rslt = (\PHP_VERSION_ID < 80000) ? @imagedestroy($this->imageResource) : true;
             // "Fix" for Scrutinizer
             $this->imageResource = $rslt ? null : $this->alwaysNull;
         }
