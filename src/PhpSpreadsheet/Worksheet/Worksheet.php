@@ -3089,7 +3089,7 @@ class Worksheet
                         $this->getCell($currentColumn . $startRow)->setValue($cellValue);
                     }
                 }
-                ++$currentColumn;
+                Shared\StringHelper::stringIncrement($currentColumn);
             }
             ++$startRow;
         }
@@ -3157,7 +3157,7 @@ class Worksheet
         $maxCol = Coordinate::stringFromColumnIndex($rangeEnd[0]);
         $maxRow = $rangeEnd[1];
 
-        ++$maxCol;
+        Shared\StringHelper::stringIncrement($maxCol);
         // Loop through rows
         $r = -1;
         for ($row = $minRow; $row <= $maxRow; ++$row) {
@@ -3167,7 +3167,7 @@ class Worksheet
             $rowRef = $returnCellRef ? $row : ++$r;
             $c = -1;
             // Loop through columns in the current row
-            for ($col = $minCol; $col !== $maxCol; ++$col) {
+            for ($col = $minCol; $col !== $maxCol; Shared\StringHelper::stringIncrement($col)) {
                 if (($ignoreHidden === true) && ($this->getColumnDimension($col)->getVisible() === false)) {
                     continue;
                 }

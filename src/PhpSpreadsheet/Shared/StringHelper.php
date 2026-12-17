@@ -681,4 +681,33 @@ class StringHelper
 
         return (is_numeric(substr($textValue, 0, strlen((string) $v)))) ? $v : $textValue;
     }
+
+    /**
+     * Increment a string the way ++ does (e.g. a column letter: 'A' => 'B', 'Z' => 'AA').
+     *
+     * PHP 8.5 deprecates ++ on non-numeric strings; str_increment() exists since PHP 8.3.
+     * Backport of upstream StringHelper::stringIncrement() (b3c81d3b8, f8f78a7ed).
+     * Unlike upstream, str_increment() is used only where it returns exactly what ++
+     * returns (a non-empty, purely alphanumeric, non-numeric string); any other value
+     * keeps the original ++ semantics, so results are identical on every PHP version.
+     *
+     * @param string $str incremented in place
+     *
+     * @return string the incremented value
+     */
+    public static function stringIncrement(string &$str): string
+    {
+        if (
+            function_exists('str_increment')
+            && $str !== ''
+            && !is_numeric($str)
+            && preg_match('/^[A-Za-z0-9]+$/', $str) === 1
+        ) {
+            $str = str_increment($str); // @phpstan-ignore-line
+        } else {
+            ++$str; // @phpstan-ignore-line
+        }
+
+        return $str; // @phpstan-ignore-line
+    }
 }
