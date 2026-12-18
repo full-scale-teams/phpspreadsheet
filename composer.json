@@ -1,6 +1,7 @@
 {
     "name": "full-scale-teams/phpspreadsheet",
-    "description": "PHPSpreadsheet - Read, Create and Write Spreadsheet documents in PHP - Spreadsheet engine",
+    "description": "PHPSpreadsheet - Read, Create and Write Spreadsheet documents in PHP - Spreadsheet engine. Patched fork of phpoffice/phpspreadsheet 1.30.9 for PHP 8.5.",
+    "type": "library",
     "keywords": [
         "PHP",
         "OpenXML",
@@ -9,17 +10,10 @@
         "xls",
         "ods",
         "gnumeric",
-        "spreadsheet"
+        "spreadsheet",
+        "php85"
     ],
-    "config": {
-        "process-timeout": 600,
-        "sort-packages": true,
-        "allow-plugins": {
-            "dealerdirect/phpcodesniffer-composer-installer": true
-        }
-    },
-    "homepage": "https://github.com/PHPOffice/PhpSpreadsheet",
-    "type": "library",
+    "homepage": "https://github.com/full-scale-teams/phpspreadsheet",
     "license": "MIT",
     "authors": [
         {
@@ -42,8 +36,24 @@
         },
         {
             "name": "Owen Leibman"
+        },
+        {
+            "name": "Full Scale",
+            "homepage": "https://fullscale.io",
+            "role": "Fork maintainer"
         }
     ],
+    "support": {
+        "issues": "https://github.com/full-scale-teams/phpspreadsheet/issues",
+        "source": "https://github.com/full-scale-teams/phpspreadsheet"
+    },
+    "config": {
+        "process-timeout": 600,
+        "sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
     "scripts": {
         "check": [
             "phpcs src/ tests/ --report=checkstyle",
