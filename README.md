@@ -1,3 +1,20 @@
+> **Full Scale fork: `full-scale-teams/phpspreadsheet`, branch `fs-1.30.0-php85`.**
+> This is PhpSpreadsheet **1.30.0** with only the changes needed to run without
+> deprecation notices on **PHP 8.5**. Upstream 1.x is end-of-life and will not receive
+> PHP 8.5 fixes (1.30.9 declares `php <8.5`); the fixes exist upstream only on 2.x/5.x/master.
+> No other behaviour changes: cell values and written files are the same as 1.30.0.
+> `composer.json` is renamed and declares `"replace": {"phpoffice/phpspreadsheet": "1.30.0"}`.
+>
+> Changes (each a separate commit, upstream commit cited in its message):
+> - `Calculation/Engine/BranchPruner.php`: no null array offset when a formula is parsed (upstream 740b54d3).
+> - Null array offsets in `Calculation/Calculation.php`, `Calculation/Database/DatabaseAbstract.php`,
+>   `Reader/Xlsx.php`, `Writer/Xlsx/Rels.php`, `Writer/Xlsx/Style.php` (upstream 740b54d3, 1370cc03).
+> - New `Shared/StringHelper::stringIncrement()` (str_increment() on PHP >= 8.3) replaces `++` on
+>   column-letter strings in the readers, `ReferenceHelper`, `Worksheet::fromArray()/rangeToArray()`,
+>   `Writer/Html`, `Writer/Ods/Settings`, `StructuredReference`, `LookupRef/Lookup` (upstream b3c81d3b, f8f78a7e).
+> - No null key passed to `array_key_exists()` in `Chart/Properties.php` and `Writer/Xls/Xf.php`.
+> - `Worksheet/MemoryDrawing.php`: `imagedestroy()` only on PHP < 8.0 (upstream 9baabd2a).
+
 # PhpSpreadsheet
 
 [![Build Status](https://github.com/PHPOffice/PhpSpreadsheet/workflows/main/badge.svg)](https://github.com/PHPOffice/PhpSpreadsheet/actions)
