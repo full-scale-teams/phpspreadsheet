@@ -1,5 +1,5 @@
 {
-    "name": "phpoffice/phpspreadsheet",
+    "name": "full-scale-teams/phpspreadsheet",
     "description": "PHPSpreadsheet - Read, Create and Write Spreadsheet documents in PHP - Spreadsheet engine",
     "keywords": [
         "PHP",
@@ -65,7 +65,7 @@
         ]
     },
     "require": {
-        "php": ">=7.4.0 <8.5.0",
+        "php": ">=7.4.0 <8.6.0",
         "ext-ctype": "*",
         "ext-dom": "*",
         "ext-fileinfo": "*",
@@ -85,6 +85,9 @@
         "markbaker/complex": "^3.0",
         "markbaker/matrix": "^3.0",
         "psr/simple-cache": "^1.0 || ^2.0 || ^3.0"
+    },
+    "replace": {
+        "phpoffice/phpspreadsheet": "1.30.9"
     },
     "require-dev": {
         "dealerdirect/phpcodesniffer-composer-installer": "dev-main",
